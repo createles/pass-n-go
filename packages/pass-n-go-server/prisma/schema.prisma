@@ -1,0 +1,51 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Challenge {
+  id           String    @id @default(auto()) @map("_id") @db.ObjectId
+  imagePath    String
+  instructions String
+  gridSize     Int
+  targets      Target[]
+  isHoneypot   Boolean   @default(false)
+}
+
+type Target {
+  xMin Float
+  xMax Float
+  yMin Float
+  yMax Float
+}
+
+type SessionStep {
+  step        Int
+  instruction String
+  targetXMin  Float
+  targetXMax  Float
+  targetYMin  Float
+  targetYMax  Float
+  imagePath   String
+  isHoneypot  Boolean   @default(false)
+}
+
+model CaptchaSession {
+  id             String        @id @default(auto()) @map("_id") @db.ObjectId
+  token          String        @unique
+  currentStep    Int           @default(1)
+  totalSteps     Int           @default(3)
+  isSolved       Boolean       @default(false)
+  failedAttempts Int           @default(0)
+  maxFails       Int           @default(3)
+  steps          SessionStep[]
+  lastClickAt    DateTime?
+  clickIntervals Int[]         @default([])
+  clickCount     Int           @default(0)
+  createdAt      DateTime      @default(now())
+  expiresAt      DateTime
+}

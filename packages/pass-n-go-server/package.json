@@ -1,0 +1,25 @@
+{
+  "name": "pass-n-go-server",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "createles",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.25.0",
+    "prisma": "6.19"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19",
+    "canvas": "^3.2.3",
+    "dotenv": "^16.6.1",
+    "express": "^5.2.1"
+  }
+}

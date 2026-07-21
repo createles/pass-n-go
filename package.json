@@ -1,0 +1,17 @@
+{
+  "name": "pass-n-go-root",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "sandbox/*"
+  ],
+  "version": "1.0.0",
+  "description": "A Captcha middleware to protect your routes built on React + Express, and MongoDB.",
+  "license": "ISC",
+  "author": "createles",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
