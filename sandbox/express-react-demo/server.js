@@ -75,8 +75,8 @@ app.get('*', (req, res, next) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🚀 Pass-N-Go Sandbox Backend running at: http://localhost:${PORT}`);
-  console.log(`   - CAPTCHA API: http://localhost:${PORT}/api/captcha`);
-  console.log(`   - Protected Route: http://localhost:${PORT}/api/protected-submit\n`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`\n🚀 Pass-N-Go Sandbox Backend running on port ${PORT}`);
+  console.log(`   - CAPTCHA API: /api/captcha`);
+  console.log(`   - Protected Route: /api/protected-submit\n`);
 });
