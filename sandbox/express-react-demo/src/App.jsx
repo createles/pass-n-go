@@ -231,23 +231,24 @@ export default function App() {
             letterSpacing: '0.01em'
           }}
         >
-          ✨ Simple & Lightweight Bot Security
+          ✨ Plug-and-Play Bot Security
         </div>
 
         {/* H1 HEADER FIX: Clean text color with vibrant Apple blue highlight */}
         <h1
           className="demo-title"
           style={{
-            fontSize: '42px',
+            fontSize: '46px',
             fontWeight: '800',
             letterSpacing: '-0.03em',
             lineHeight: '1.15',
-            maxWidth: '720px',
+            maxWidth: '740px',
             color: isDark ? '#ffffff' : '#1d1d1f',
             margin: 0
           }}
         >
-          Drag-and-Drop human verification <span style={{ color: '#0071e3' }}>for modern apps.</span>
+          Pass-N-Go <br />
+          <span style={{ color: '#0071e3', fontSize: '32px' }}>Plug-and-play bot protection for modern apps.</span>
         </h1>
 
         <p
@@ -259,7 +260,7 @@ export default function App() {
             maxWidth: '620px'
           }}
         >
-          Pass-N-Go secures your routes and form submissions with a fast, accessible, 3-step visual puzzle. Zero trackers, zero asset bloat, and fully customizable.
+          Secure your Express routes and React apps with a lightweight, accessible, 3-step visual puzzle. Zero trackers, zero asset bloat, and instant setup.
         </p>
 
         {/* Tech Stack Showcase */}
