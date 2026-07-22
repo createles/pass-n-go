@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "server": "node server.js",
+    "start": "node server.js",
     "dev": "vite --port 5173",
     "build": "vite build"
   },
