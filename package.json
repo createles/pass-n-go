@@ -13,7 +13,7 @@
   "main": "app.js",
   "scripts": {
     "build": "npx prisma generate --schema=packages/pass-n-go-server/prisma/schema.prisma && npm run build --workspace=sandbox/express-react-demo",
-    "start": "npm run start --workspace=sandbox/express-react-demo",
+    "start": "node sandbox/express-react-demo/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   }
 }
