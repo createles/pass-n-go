@@ -2,13 +2,18 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { configureCaptcha, protectRoute } from 'pass-n-go-server';
 
-dotenv.config();
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Load environment variables (fallback to pass-n-go-server package .env if needed)
+dotenv.config();
+if (!process.env.DATABASE_URL) {
+  dotenv.config({ path: path.join(__dirname, '../../packages/pass-n-go-server/.env') });
+}
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -62,6 +67,17 @@ app.get('/api/protected-page', protectRoute, (req, res) => {
     }
   });
 });
+
+// 4. Serve compiled Vite React frontend in production if dist directory exists
+const distPath = path.join(__dirname, 'dist');
+if (fs.existsSync(distPath)) {
+  app.use(express.static(distPath));
+
+  // SPA Fallback for client-side routing
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
+}
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n🚀 Pass-N-Go Sandbox Backend running on port ${PORT}`);
