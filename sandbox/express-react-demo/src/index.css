@@ -543,3 +543,39 @@ input:focus, textarea:focus {
 .png-theme-dark .demo-footer a:hover {
   color: #2997ff;
 }
+
+/* ==========================================
+   📱 Mobile View Responsive Overrides
+   ========================================== */
+
+@media (max-width: 768px) {
+  .hero-text-col {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .hero-text-col .demo-techstack-container {
+    align-items: center !important;
+  }
+
+  .hero-text-col .techstack-badges {
+    justify-content: center !important;
+  }
+
+  .hero-preview-col {
+    margin: 0 auto !important;
+    justify-self: center !important;
+  }
+
+  .demo-footer {
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 12px !important;
+  }
+
+  .demo-footer > div {
+    justify-content: center !important;
+  }
+}
+

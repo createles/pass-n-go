@@ -39,6 +39,7 @@ export function PassNGoCaptcha({
   const imageRef = useRef(null);
   const isMountedRef = useRef(true);
   const errorTimerRef = useRef(null);
+  const activeRequestIdRef = useRef(0);
 
   const onSuccessRef = useRef(onSuccess);
   const onErrorRef = useRef(onError);
@@ -86,7 +87,12 @@ export function PassNGoCaptcha({
 
   // Initialize a new CAPTCHA session
   const fetchStartSession = useCallback(async (preserveError = false) => {
+    const requestId = ++activeRequestIdRef.current;
+
     setLoading(true);
+    setImageData(''); // Clear stale image so old challenge doesn't flash
+    setInstruction(''); // Clear stale instruction prompt
+
     if (!preserveError) {
       clearErrorTimer();
       setError(null);
@@ -103,7 +109,7 @@ export function PassNGoCaptcha({
       });
 
       const data = await response.json();
-      if (!isMountedRef.current) return;
+      if (!isMountedRef.current || requestId !== activeRequestIdRef.current) return;
 
       if (!response.ok || !data.success) {
         const msg = data?.message || 'Failed to start CAPTCHA session.';
@@ -134,7 +140,7 @@ export function PassNGoCaptcha({
         });
       }
     } catch (err) {
-      if (!isMountedRef.current) return;
+      if (!isMountedRef.current || requestId !== activeRequestIdRef.current) return;
       const msg = err?.message || 'Network error initiating CAPTCHA session.';
       triggerErrorState(msg);
       setLoading(false);
@@ -169,6 +175,8 @@ export function PassNGoCaptcha({
   const handleValidate = useCallback(async ({ x, y, isNotOnScreen = false }) => {
     if (!token || loading || isSolved) return;
 
+    const requestId = ++activeRequestIdRef.current;
+
     // Proactively clear browser focus/accessibility ring from the selected cell
     if (typeof document !== 'undefined' && document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur();
@@ -202,6 +210,8 @@ export function PassNGoCaptcha({
       });
 
       const data = await response.json();
+
+      if (!isMountedRef.current || requestId !== activeRequestIdRef.current) return;
 
       if (!response.ok || !data.success) {
         if (data?.retryAllowed && data?.imageBase64) {

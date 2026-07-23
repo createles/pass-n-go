@@ -15,6 +15,10 @@ export default function App() {
   const [apiResponse, setApiResponse] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  // Hero Live Preview State
+  const [heroCaptchaToken, setHeroCaptchaToken] = useState(null);
+  const [heroResetKey, setHeroResetKey] = useState(0);
+
   const isDark = theme === 'dark';
 
   const handleFormSubmit = async (e) => {
@@ -213,70 +217,165 @@ export default function App() {
         id="overview"
         style={{
           width: '100%',
-          maxWidth: '860px',
+          maxWidth: '920px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          textAlign: 'center',
           gap: '24px',
           zIndex: 1
         }}
       >
+        {/* Side-by-Side Hero Row: Title & Text (Left), Live CAPTCHA Preview (Right) */}
         <div
-          className="animate-in"
           style={{
-            padding: '6px 16px',
-            borderRadius: '9999px',
-            backgroundColor: isDark ? 'rgba(0, 113, 227, 0.15)' : '#e8f2fe',
-            border: '1px solid ' + (isDark ? 'rgba(0, 113, 227, 0.3)' : 'rgba(0, 113, 227, 0.2)'),
-            color: isDark ? '#2997ff' : '#0071e3',
-            fontSize: '13px',
-            fontWeight: '600',
-            letterSpacing: '0.01em'
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '32px',
+            alignItems: 'center',
+            width: '100%',
+            marginTop: '8px'
           }}
         >
-          ✨ Open-Source CAPTCHA Middleware
-        </div>
+          {/* Left Column: Pill, Title, Description, & Tech Stack */}
+          <div
+            className="hero-text-col"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              textAlign: 'left',
+              gap: '14px'
+            }}
+          >
+            <div
+              className="animate-in"
+              style={{
+                padding: '5px 14px',
+                borderRadius: '9999px',
+                backgroundColor: isDark ? 'rgba(0, 113, 227, 0.15)' : '#e8f2fe',
+                border: '1px solid ' + (isDark ? 'rgba(0, 113, 227, 0.3)' : 'rgba(0, 113, 227, 0.2)'),
+                color: isDark ? '#2997ff' : '#0071e3',
+                fontSize: '12px',
+                fontWeight: '600',
+                letterSpacing: '0.01em'
+              }}
+            >
+              ✨ Open-Source CAPTCHA Middleware
+            </div>
 
-        {/* H1 HEADER FIX: Clean text color with vibrant Apple blue highlight */}
-        <h1
-          className="demo-title animate-in animate-in-delay-1"
-          style={{
-            fontSize: '46px',
-            fontWeight: '800',
-            letterSpacing: '-0.03em',
-            lineHeight: '1.15',
-            maxWidth: '740px',
-            color: isDark ? '#ffffff' : '#1d1d1f',
-            margin: 0
-          }}
-        >
-          Pass-N-Go <br />
-          <span className="hero-gradient-text">Human-first bot protection for modern apps.</span>
-        </h1>
+            <h1
+              className="demo-title animate-in animate-in-delay-1"
+              style={{
+                fontSize: '38px',
+                fontWeight: '800',
+                letterSpacing: '-0.03em',
+                lineHeight: '1.2',
+                color: isDark ? '#ffffff' : '#1d1d1f',
+                margin: 0
+              }}
+            >
+              Pass-N-Go <br />
+              <span className="hero-gradient-text">Human-first bot protection for modern apps.</span>
+            </h1>
 
-        <p
-          className="demo-desc animate-in animate-in-delay-2"
-          style={{
-            fontSize: '17px',
-            color: isDark ? '#a1a1a6' : '#515154',
-            lineHeight: '1.65',
-            maxWidth: '620px'
-          }}
-        >
-          Drop-in CAPTCHA middleware for Express and React — accessible, privacy-respecting, and built on dynamic canvas rendering. Three lines of code. Zero trackers.
-        </p>
+            <p
+              className="demo-desc animate-in animate-in-delay-2"
+              style={{
+                fontSize: '15px',
+                color: isDark ? '#a1a1a6' : '#515154',
+                lineHeight: '1.6',
+                margin: 0
+              }}
+            >
+              Drop-in CAPTCHA middleware for Express and React — accessible, privacy-respecting, and built on dynamic canvas rendering. Three lines of code. Zero trackers.
+            </p>
 
-        {/* Tech Stack Showcase */}
-        <div className="demo-techstack-container animate-in animate-in-delay-3">
-          <span className="techstack-label">POWERED BY</span>
-          <div className="techstack-badges">
-            <span className="tech-badge">🟢 Node.js</span>
-            <span className="tech-badge">⚡ Express</span>
-            <span className="tech-badge">🎨 Canvas</span>
-            <span className="tech-badge">🍃 MongoDB</span>
-            <span className="tech-badge">◭ Prisma</span>
-            <span className="tech-badge">⚛️ React</span>
+            {/* Tech Stack Showcase - Left Aligned */}
+            <div
+              className="demo-techstack-container animate-in animate-in-delay-3"
+              style={{
+                marginTop: '6px',
+                alignItems: 'flex-start',
+                marginBottom: 0
+              }}
+            >
+              <span className="techstack-label" style={{ fontSize: '10px' }}>POWERED BY</span>
+              <div className="techstack-badges" style={{ justifyContent: 'flex-start', gap: '8px' }}>
+                <span className="tech-badge" style={{ fontSize: '12px', padding: '4px 10px' }}>🟢 Node.js</span>
+                <span className="tech-badge" style={{ fontSize: '12px', padding: '4px 10px' }}>⚡ Express</span>
+                <span className="tech-badge" style={{ fontSize: '12px', padding: '4px 10px' }}>🎨 Canvas</span>
+                <span className="tech-badge" style={{ fontSize: '12px', padding: '4px 10px' }}>🍃 MongoDB</span>
+                <span className="tech-badge" style={{ fontSize: '12px', padding: '4px 10px' }}>◭ Prisma</span>
+                <span className="tech-badge" style={{ fontSize: '12px', padding: '4px 10px' }}>⚛️ React</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Compact Hero Live Preview Card */}
+          <div
+            className="mac-glass mac-card animate-in animate-in-delay-2 hero-preview-col"
+            style={{
+              width: '100%',
+              maxWidth: '340px',
+              justifySelf: 'center',
+              backgroundColor: isDark ? 'rgba(22, 22, 26, 0.85)' : '#ffffff',
+              border: '1px solid ' + (isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)'),
+              boxShadow: isDark ? '0 12px 28px rgba(0, 0, 0, 0.35)' : '0 8px 20px rgba(0, 0, 0, 0.05)',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              textAlign: 'center'
+            }}
+          >
+            {/* Mac Window Header Bar */}
+            <div
+              className="mac-window-header"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                padding: '8px 14px',
+                backgroundColor: isDark ? 'rgba(32, 32, 38, 0.7)' : '#f2f2f7',
+                borderBottom: '1px solid ' + (isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)')
+              }}
+            >
+              <div className="mac-traffic-lights" style={{ display: 'flex', alignItems: 'center', gap: '6px', marginRight: '12px' }}>
+                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ff5f56' }} />
+                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ffbd2e' }} />
+                <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#27c93f' }} />
+              </div>
+              <span style={{ fontSize: '12px', fontWeight: '600', color: isDark ? '#a1a1a6' : '#515154' }}>Live CAPTCHA Preview</span>
+            </div>
+            <div style={{ padding: '16px 12px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+              <PassNGoCaptcha 
+                key={heroResetKey}
+                theme={theme} 
+                onSuccess={(token) => setHeroCaptchaToken(token)} 
+              />
+              {heroCaptchaToken && (
+                <button 
+                  onClick={() => {
+                    setHeroCaptchaToken(null);
+                    setHeroResetKey(k => k + 1);
+                  }}
+                  style={{
+                    marginTop: '12px',
+                    padding: '6px 14px',
+                    borderRadius: '8px',
+                    border: 'none',
+                    backgroundColor: isDark ? '#0071e3' : '#0071e3',
+                    color: '#ffffff',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    transition: 'all 0.2s ease'
+                  }}
+                >
+                  <span>↻</span> Reset Demo
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
