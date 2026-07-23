@@ -317,7 +317,7 @@ export default function App() {
             style={{
               width: '100%',
               maxWidth: '340px',
-              justifySelf: 'center',
+              justifySelf: 'flex-end',
               backgroundColor: isDark ? 'rgba(22, 22, 26, 0.85)' : '#ffffff',
               border: '1px solid ' + (isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)'),
               boxShadow: isDark ? '0 12px 28px rgba(0, 0, 0, 0.35)' : '0 8px 20px rgba(0, 0, 0, 0.05)',
