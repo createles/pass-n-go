@@ -291,13 +291,15 @@ export function PassNGoCaptcha({
   // Fetch session on component mount or theme/baseUrl change
   useEffect(() => {
     isMountedRef.current = true;
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchStartSession();
 
     return () => {
       isMountedRef.current = false;
       clearErrorTimer();
     };
-  }, [cleanBaseUrl, theme, fetchStartSession]); // Note: only re-fetch if cleanBaseUrl or theme actually change!
+  }, [cleanBaseUrl, theme, fetchStartSession, clearErrorTimer]); // Note: only re-fetch if cleanBaseUrl or theme actually change!
 
   const handleManualReset = () => {
     setLiveMessage('CAPTCHA challenge reset.');
