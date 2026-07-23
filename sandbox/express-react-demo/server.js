@@ -63,18 +63,6 @@ app.get('/api/protected-page', protectRoute, (req, res) => {
   });
 });
 
-// 4. Serve built Vite frontend static files in production
-const distPath = path.join(__dirname, 'dist');
-app.use(express.static(distPath));
-
-// Fallback all non-API GET requests to React index.html for SPA routing
-app.get('*', (req, res, next) => {
-  if (req.path.startsWith('/api')) {
-    return next();
-  }
-  res.sendFile(path.join(distPath, 'index.html'));
-});
-
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`\n🚀 Pass-N-Go Sandbox Backend running on port ${PORT}`);
   console.log(`   - CAPTCHA API: /api/captcha`);
