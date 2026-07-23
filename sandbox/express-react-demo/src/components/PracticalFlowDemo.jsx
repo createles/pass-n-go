@@ -149,7 +149,7 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
               fontSize: '13px'
             }}
           >
-            1. Access Request
+            1. Request Access
           </span>
           <span className="arrow-separator" style={{ color: isDark ? '#48484a' : '#a1a1a6', fontSize: '12px' }}>➔</span>
           <span
@@ -162,7 +162,7 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
               fontSize: '13px'
             }}
           >
-            2. Quick Verification
+            2. Verify Identity
           </span>
           <span className="arrow-separator" style={{ color: isDark ? '#48484a' : '#a1a1a6', fontSize: '12px' }}>➔</span>
           <span
@@ -175,7 +175,7 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
               fontSize: '13px'
             }}
           >
-            {step === 'error' ? 'Blocked (401)' : '3. Unlocked Page'}
+            {step === 'error' ? 'Blocked (401)' : '3. Access Granted'}
           </span>
         </div>
       </div>
@@ -213,10 +213,10 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
 
           <div style={{ maxWidth: '520px' }}>
             <h2 style={{ fontSize: '24px', fontWeight: '700', letterSpacing: '-0.02em', marginBottom: '10px', color: isDark ? '#ffffff' : '#1d1d1f' }}>
-              Protected Webpage Route
+              Protected Content
             </h2>
             <p style={{ fontSize: '15px', color: isDark ? '#a1a1a6' : '#515154', lineHeight: '1.6' }}>
-              Pass-N-Go can guard entire pages or private routes. Click below to try visiting a protected webpage.
+              This page is guarded by Pass-N-Go middleware. Prove you're human to proceed.
             </p>
           </div>
 
@@ -244,7 +244,7 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
                 boxShadow: '0 4px 16px rgba(0, 113, 227, 0.3)'
               }}
             >
-              🔒 Visit Protected Page (Captcha Required)
+              🔒 Access Protected Page
             </button>
 
             <button
@@ -261,7 +261,7 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
                 fontSize: '14px'
               }}
             >
-              ⚠️ Try Direct Access Without Solving CAPTCHA
+              ⚠️ Attempt Direct Access
             </button>
           </div>
         </div>
@@ -291,13 +291,13 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
                 color: isDark ? '#2997ff' : '#0071e3'
               }}
             >
-              Quick Check
+              Security Checkpoint
             </span>
             <h2 style={{ fontSize: '22px', fontWeight: '700', letterSpacing: '-0.01em', margin: '4px 0 8px 0', color: isDark ? '#ffffff' : '#1d1d1f' }}>
-              Please Complete the Verification
+              Identity Verification Required
             </h2>
             <p style={{ fontSize: '14px', color: isDark ? '#a1a1a6' : '#515154', lineHeight: '1.5' }}>
-              Select the matching icons in order to unlock the webpage.
+              Complete the visual challenge to continue.
             </p>
           </div>
 
@@ -311,7 +311,7 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
 
           {loading && (
             <div style={{ fontSize: '13px', color: isDark ? '#2997ff' : '#0071e3', fontWeight: '500' }}>
-              Verifying session with backend...
+              Verifying your session…
             </div>
           )}
         </div>
@@ -360,7 +360,7 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
                   Access Granted
                 </span>
                 <h2 style={{ fontSize: '24px', fontWeight: '700', color: isDark ? '#ffffff' : '#1d1d1f' }}>
-                  Protected Webpage Unlocked
+                  Welcome — Verified Session Active
                 </h2>
               </div>
             </div>
@@ -391,7 +391,7 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
             }}
           >
             <p style={{ fontSize: '15px', lineHeight: '1.6', color: isDark ? '#d2d2d7' : '#1d1d1f' }}>
-              Welcome! You solved the CAPTCHA puzzle, so the Express backend verified your single-use session token and served this protected webpage.
+              You've been verified as human. Pass-N-Go validated your session token and granted access to this protected content.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginTop: '4px' }}>
@@ -490,9 +490,9 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
               lineHeight: '1.6'
             }}
           >
-            <strong>Pass-N-Go Middleware Blocked This Attempt:</strong>
+            <strong>Access Denied by Pass-N-Go:</strong>
             <br />
-            No solved CAPTCHA token was sent in the request header. Pass-N-Go automatically stopped this unverified request from reaching the webpage handler.
+            No valid verification token was provided. The request was intercepted before reaching the protected resource.
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '12px', marginTop: '4px' }}>
@@ -508,7 +508,7 @@ export default function PracticalFlowDemo({ theme, onReturnToIndex }) {
                 fontSize: '14px'
               }}
             >
-              🔐 Solve CAPTCHA to Access
+              🔐 Verify to Continue
             </button>
           </div>
         </div>

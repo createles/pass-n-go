@@ -139,6 +139,9 @@ export default function App() {
         transition: 'background-color 0.3s ease, color 0.3s ease'
       }}
     >
+      {/* Ambient gradient mesh background */}
+      <div className="ambient-bg" />
+
       {/* Sleek Top Navigation Bar */}
       <nav
         className="mac-glass demo-nav"
@@ -157,7 +160,7 @@ export default function App() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span style={{ fontSize: '20px' }}>🛡️</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={isDark ? '#2997ff' : '#0071e3'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span style={{ fontWeight: '700', fontSize: '16px', letterSpacing: '-0.02em', color: isDark ? '#ffffff' : '#1d1d1f' }}>Pass-N-Go</span>
           <span
             style={{
@@ -220,6 +223,7 @@ export default function App() {
         }}
       >
         <div
+          className="animate-in"
           style={{
             padding: '6px 16px',
             borderRadius: '9999px',
@@ -231,12 +235,12 @@ export default function App() {
             letterSpacing: '0.01em'
           }}
         >
-          ✨ Plug-and-Play Bot Security
+          ✨ Open-Source CAPTCHA Middleware
         </div>
 
         {/* H1 HEADER FIX: Clean text color with vibrant Apple blue highlight */}
         <h1
-          className="demo-title"
+          className="demo-title animate-in animate-in-delay-1"
           style={{
             fontSize: '46px',
             fontWeight: '800',
@@ -248,11 +252,11 @@ export default function App() {
           }}
         >
           Pass-N-Go <br />
-          <span style={{ color: '#0071e3', fontSize: '32px' }}>Plug-and-play bot protection for modern apps.</span>
+          <span className="hero-gradient-text">Human-first bot protection for modern apps.</span>
         </h1>
 
         <p
-          className="demo-desc"
+          className="demo-desc animate-in animate-in-delay-2"
           style={{
             fontSize: '17px',
             color: isDark ? '#a1a1a6' : '#515154',
@@ -260,11 +264,11 @@ export default function App() {
             maxWidth: '620px'
           }}
         >
-          Secure your Express routes and React apps with a lightweight, accessible, 3-step visual puzzle. Zero trackers, zero asset bloat, and instant setup.
+          Drop-in CAPTCHA middleware for Express and React — accessible, privacy-respecting, and built on dynamic canvas rendering. Three lines of code. Zero trackers.
         </p>
 
         {/* Tech Stack Showcase */}
-        <div className="demo-techstack-container">
+        <div className="demo-techstack-container animate-in animate-in-delay-3">
           <span className="techstack-label">POWERED BY</span>
           <div className="techstack-badges">
             <span className="tech-badge">🟢 Node.js</span>
@@ -278,7 +282,7 @@ export default function App() {
 
         {/* CODE SNIPPET ELEMENT WITH LIGHT MODE FRIENDLY BG & TABS */}
         <div
-          className="mac-glass mac-card"
+          className="mac-glass mac-card animate-in animate-in-delay-4"
           style={{
             width: '100%',
             maxWidth: '740px',
@@ -400,6 +404,54 @@ export default function App() {
             <code>{codeSnippets[codeTab]}</code>
           </pre>
         </div>
+
+        {/* Feature Highlights Strip */}
+        <div className="feature-strip animate-in animate-in-delay-4" style={{ marginTop: '16px' }}>
+          <div
+            className="feature-card"
+            style={{
+              backgroundColor: isDark ? 'rgba(28, 28, 32, 0.6)' : '#ffffff',
+              border: '1px solid ' + (isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.06)'),
+              boxShadow: isDark ? '0 4px 16px rgba(0,0,0,0.2)' : '0 2px 8px rgba(0,0,0,0.04)'
+            }}
+          >
+            <div className="feature-icon" style={{ backgroundColor: isDark ? 'rgba(0, 113, 227, 0.15)' : '#e8f2fe', color: isDark ? '#2997ff' : '#0071e3' }}>🎨</div>
+            <div>
+              <div className="feature-title" style={{ color: isDark ? '#ffffff' : '#1d1d1f' }}>Dynamic Rendering</div>
+              <div className="feature-desc" style={{ color: isDark ? '#a1a1a6' : '#515154' }}>Challenges generated on-the-fly with node-canvas. No stored composites, no asset bloat.</div>
+            </div>
+          </div>
+
+          <div
+            className="feature-card"
+            style={{
+              backgroundColor: isDark ? 'rgba(28, 28, 32, 0.6)' : '#ffffff',
+              border: '1px solid ' + (isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.06)'),
+              boxShadow: isDark ? '0 4px 16px rgba(0,0,0,0.2)' : '0 2px 8px rgba(0,0,0,0.04)'
+            }}
+          >
+            <div className="feature-icon" style={{ backgroundColor: isDark ? 'rgba(94, 92, 230, 0.15)' : '#eee8ff', color: isDark ? '#a78bfa' : '#5e5ce6' }}>♿</div>
+            <div>
+              <div className="feature-title" style={{ color: isDark ? '#ffffff' : '#1d1d1f' }}>Accessible by Default</div>
+              <div className="feature-desc" style={{ color: isDark ? '#a1a1a6' : '#515154' }}>WCAG 2.1 AA compliant. Keyboard navigation, screen reader support, and high-contrast visuals.</div>
+            </div>
+          </div>
+
+          <div
+            className="feature-card"
+            style={{
+              backgroundColor: isDark ? 'rgba(28, 28, 32, 0.6)' : '#ffffff',
+              border: '1px solid ' + (isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.06)'),
+              boxShadow: isDark ? '0 4px 16px rgba(0,0,0,0.2)' : '0 2px 8px rgba(0,0,0,0.04)'
+            }}
+          >
+            <div className="feature-icon" style={{ backgroundColor: isDark ? 'rgba(52, 199, 89, 0.15)' : '#e8faf0', color: isDark ? '#34c759' : '#248a3d' }}>🔒</div>
+            <div>
+              <div className="feature-title" style={{ color: isDark ? '#ffffff' : '#1d1d1f' }}>Server-Side Validation</div>
+              <div className="feature-desc" style={{ color: isDark ? '#a1a1a6' : '#515154' }}>Hit zones verified server-side. Fail-fast session destruction on invalid attempts.</div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* INTERACTIVE DEMOS SECTION */}
@@ -417,10 +469,10 @@ export default function App() {
       >
         <div style={{ textAlign: 'center' }}>
           <h2 style={{ fontSize: '28px', fontWeight: '700', letterSpacing: '-0.02em', marginBottom: '6px', color: isDark ? '#ffffff' : '#1d1d1f' }}>
-            Interactive Examples
+            See It in Action
           </h2>
           <p style={{ fontSize: '14px', color: isDark ? '#a1a1a6' : '#515154' }}>
-            Select an example below to test Pass-N-Go in real-time.
+            Experience how Pass-N-Go protects real endpoints — live.
           </p>
         </div>
 
@@ -449,7 +501,7 @@ export default function App() {
               boxShadow: activeDemo === 'form' ? (isDark ? '0 2px 8px rgba(0,0,0,0.3)' : '0 2px 8px rgba(0,0,0,0.12)') : 'none'
             }}
           >
-            📝 Form Submission Example
+            📝 Protected Form
           </button>
           <button
             type="button"
@@ -464,7 +516,7 @@ export default function App() {
               boxShadow: activeDemo === 'flow' ? (isDark ? '0 2px 8px rgba(0,0,0,0.3)' : '0 2px 8px rgba(0,0,0,0.12)') : 'none'
             }}
           >
-            🔒 Protected Webpage Route
+            🔒 Protected Page
           </button>
         </div>
 
@@ -502,10 +554,10 @@ export default function App() {
               >
                 <div>
                   <h3 style={{ fontSize: '20px', fontWeight: '700', letterSpacing: '-0.01em', marginBottom: '4px', color: isDark ? '#ffffff' : '#1d1d1f' }}>
-                    Protected Form
+                    Guarded Form
                   </h3>
                   <p style={{ fontSize: '13px', color: isDark ? '#a1a1a6' : '#515154' }}>
-                    Solve the quick puzzle to unlock form submission.
+                    Verify you're human to submit. Powered by Pass-N-Go.
                   </p>
                 </div>
 
@@ -553,7 +605,7 @@ export default function App() {
 
                   <div>
                     <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '8px', color: isDark ? '#d2d2d7' : '#1d1d1f' }}>
-                      Verification Check
+                      Human Verification
                     </label>
                     <PassNGoCaptcha
                       theme={theme}
@@ -577,7 +629,7 @@ export default function App() {
                       boxShadow: captchaToken ? '0 4px 16px rgba(0, 113, 227, 0.3)' : 'none'
                     }}
                   >
-                    {loading ? 'Sending...' : captchaToken ? 'Submit Form' : 'Complete Verification to Submit'}
+                    {loading ? 'Sending...' : captchaToken ? 'Submit Form' : 'Verify to Submit'}
                   </button>
                 </form>
               </div>
@@ -610,12 +662,12 @@ export default function App() {
                       fontSize: '12px'
                     }}
                   >
-                    ⚠️ Test Unprotected Request
+                    ⚠️ Simulate Bypass
                   </button>
                 </div>
 
                 <p style={{ fontSize: '13px', color: isDark ? '#a1a1a6' : '#515154' }}>
-                  See real-time HTTP responses returned by Express middleware.
+                  Watch Express respond to verified and unverified requests in real time.
                 </p>
 
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -654,7 +706,7 @@ export default function App() {
                         padding: '20px'
                       }}
                     >
-                      Submit the form above or click "Test Unprotected Request" to inspect the live response.
+                      Submit the form or simulate a bypass attempt to see the response.
                     </div>
                   )}
                 </div>
@@ -666,6 +718,21 @@ export default function App() {
           )}
         </div>
       </section>
+
+      {/* Footer */}
+      <footer
+        className="demo-footer"
+        style={{
+          borderTop: '1px solid ' + (isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)'),
+          color: isDark ? '#6e6e73' : '#86868b'
+        }}
+      >
+        <span>Pass-N-Go — Open-source CAPTCHA middleware</span>
+        <div style={{ display: 'flex', gap: '20px' }}>
+          <a href="https://github.com/createles/pass-n-go" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>GitHub</a>
+          <a href="#overview" style={{ color: 'inherit' }}>Back to Top</a>
+        </div>
+      </footer>
     </div>
   );
 }
