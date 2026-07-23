@@ -15,7 +15,7 @@ import './PassNGoCaptcha.css';
  * @param {Object} [props.style={}] - Inline styles override
  */
 export function PassNGoCaptcha({
-  apiBaseUrl = 'http://localhost:4000/api/captcha',
+  apiBaseUrl = '/api/captcha',
   theme = 'dark',
   onSuccess,
   onError,
@@ -53,7 +53,7 @@ export function PassNGoCaptcha({
     onResetRef.current = onReset;
   }, [onSuccess, onError, onStepChange, onReset]);
 
-  const cleanBaseUrl = (apiBaseUrl || 'http://localhost:4000/api/captcha').replace(/\/$/, '');
+  const cleanBaseUrl = (apiBaseUrl || '/api/captcha').replace(/\/$/, '');
   const isDark = theme !== 'light';
 
   // Clear pending error timeout on unmount or manual clear
