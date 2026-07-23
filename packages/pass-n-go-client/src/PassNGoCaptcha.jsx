@@ -1,8 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-if (typeof window !== 'undefined') {
-  const cssFile = './PassNGoCaptcha.css';
-  import(/* @vite-ignore */ cssFile).catch(() => {});
-}
+import './PassNGoCaptcha.css';
 
 /**
  * PassNGoCaptcha - Full-stack CAPTCHA Client Component

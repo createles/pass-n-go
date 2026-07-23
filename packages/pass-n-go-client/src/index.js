@@ -1,9 +1,5 @@
 import { PassNGoCaptcha } from './PassNGoCaptcha.jsx';
-
-if (typeof window !== 'undefined') {
-  const cssFile = './PassNGoCaptcha.css';
-  import(/* @vite-ignore */ cssFile).catch(() => {});
-}
+import './PassNGoCaptcha.css';
 
 export { PassNGoCaptcha };
 export default PassNGoCaptcha;
