@@ -4,27 +4,72 @@
 
 ---
 
-Pass-N-Go is a secure, developer-friendly, and easy-to-customize CAPTCHA package built for **Node.js, Express, Prisma, MongoDB, and React**. It protects your backend APIs from bot traffic, spam scripts, and automated attacks—all without slowing down your app or bloating your project with bulky image files.
+Pass-N-Go is a secure, developer-friendly, and easy-to-customize CAPTCHA package built for **Node.js, Express, Prisma, MongoDB, and React**. It protects your backend APIs from bot traffic, spam scripts, and automated attacks—all without slowing down your app or bloating your project with bul## 🌐 Live Interactive Demo
 
-## 🚀 Live Preview (Coming Soon)
+Experience Pass-N-Go live in your browser:
+👉 **[Try the Pass-N-Go Live Demo](https://pass-n-go.vercel.app)** *(or insert your live URL here)*
+
+The live demo showcases:
+- ⚡ **Overview Hero Preview**: Real-time 3-step dynamic canvas CAPTCHA widget.
+- 📋 **Form Protection Flow**: Protecting a contact/login form submission pipeline.
+- 🔐 **Protected Endpoint Routing**: Express route guard (`protectRoute`) live validation.
 
 ---
 
-## 📸 Media & Interface Showcase (Screenshots & GIFs)
+## 📸 Media & Interface Showcase
 
-### Light & Dark Themes
+### 🎨 Dark & Light Theme Modes
 The frontend component supports automatic dark and light modes, seamlessly blending into your application's design system:
 
-| 🌒 Dark Theme (Default) | ☀️ Light Theme |
-|---|---|
-*TO COME*
+<table width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <b>🌒 Dark Theme (Default)</b><br/><br/>
+      <img src="docs/assets/pass-n-go-dark.png" alt="Pass-N-Go Dark Theme" width="350" />
+    </td>
+    <td width="50%" align="center">
+      <b>☀️ Light Theme</b><br/><br/>
+      <img src="docs/assets/pass-n-go-light.png" alt="Pass-N-Go Light Theme" width="350" />
+    </td>
+  </tr>
+</table>
 
-### Keyboard Navigation & Accessibility (A11y)
-Pass-N-Go is built from the ground up to be accessible to everyone. Pressing `Tab` focuses an interactive overlay grid matching the 3x3 layout, allowing complete keyboard control:
+### 🚀 Interactive Demos & Flow Showcase
+See Pass-N-Go in action across the live preview app:
 
-| ⌨️ Keyboard Overlay Mode | ♿ ARIA Live Region Announcements |
-|---|---|
-*TO COME*
+<p align="center">
+  <b>⚡ Overview Hero Live Preview</b><br/>
+  <img src="docs/assets/pass-n-go-landing.gif" alt="Overview Hero Live Preview" width="850" />
+</p>
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <b>📋 Protected Form Submission</b><br/><br/>
+      <img src="docs/assets/pass-n-go-protected-form.gif" alt="Protected Form Submission" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <b>🔐 Protected Page Access</b><br/><br/>
+      <img src="docs/assets/pass-n-go-protected-page.gif" alt="Protected Page Access" width="100%" />
+    </td>
+  </tr>
+</table>
+
+### ♿ Accessibility & Keyboard Navigation (WCAG 2.1 AA)
+Pass-N-Go is built from the ground up to be accessible. Pressing `Tab` focuses an interactive 3x3 overlay grid for screen reader users and keyboard navigation:
+
+<table width="100%">
+  <tr>
+    <td width="40%" align="center">
+      <b>⌨️ Keyboard Grid Overlay Mode</b><br/><br/>
+      <img src="docs/assets/pass-n-go-keyboard-accessibility.gif" alt="Keyboard Grid Overlay" width="340" />
+    </td>
+    <td width="60%" align="center">
+      <b>♿ ARIA Live Region Announcements</b><br/><br/>
+      <img src="docs/assets/pass-n-go-aria-accessibility.gif" alt="ARIA Live Region Announcements" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -170,7 +215,7 @@ app.listen(4000);
 ```
 
 ### Frontend Integration (React)
-Import and mount the frontend component in your React forms:
+Import and mount the frontend component in your React forms. By default, `apiBaseUrl` defaults to `/api/captcha`:
 
 ```jsx
 // App.jsx
@@ -204,9 +249,8 @@ export default function MyForm() {
     <form onSubmit={handleSubmit}>
       <input type="text" placeholder="Your Name" required />
       
-      {/* CAPTCHA Widget Container */}
+      {/* CAPTCHA Widget Container (apiBaseUrl defaults to "/api/captcha") */}
       <PassNGoCaptcha 
-        apiBaseUrl="http://localhost:4000/api/captcha"
         theme="dark"
         onSuccess={(token) => setCaptchaToken(token)}
         onError={(err) => console.error("Captcha Error:", err)}

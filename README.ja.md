@@ -6,25 +6,72 @@
 
 Pass-N-Goは、**Node.js、Express、Prisma、MongoDB、React**向けに作られた、安全で開発者に優しく、カスタマイズが簡単なCAPTCHAパッケージです。不要な画像ファイルを保存したりプロジェクトを肥大化させたりすることなく、自動ボット、スパムスクリプト、不正な自動攻撃からバックエンドAPIをしっかりと保護します。
 
-## 🚀 ライブプレビュー (近日公開予定)
+## 🌐 ライブ対話型デモ
+
+ブラウザでPass-N-Goのライブデモを体験できます:
+👉 **[Pass-N-Go ライブデモを試す](https://pass-n-go.vercel.app)** *(またはライブURLをここに挿入)*
+
+ライブデモのハイライト:
+- ⚡ **概要ヒーロープレビュー**: リアルタイム3ステップ動的キャンバスCAPTCHAウィジェット。
+- 📋 **フォーム保護フロー**: お問い合わせ/ログインフォーム送信パイプラインの保護。
+- 🔐 **保護されたエンドポイントルーティング**: Expressルートガード（`protectRoute`）のライブ検証。
 
 ---
 
-## 📸 メディアとインターフェースショーケース (スクリーンショットとGIF)
+## 📸 メディアとインターフェースショーケース
 
-### ライト＆ダークテーマ
-フロントエンドコンポーネントは自動のダークモードとライトモードをサポートしており、アプリケーションのデザインシステムにシームレスに調和します。
+### 🎨 ダーク＆ライトテーマモード
+フロントエンドコンポーネントは自動のダークモードとライトモードをサポートしており、アプリケーションのデザインシステムにシームレスに調和します:
 
-| 🌒 ダークテーマ (デフォルト) | ☀️ ライトテーマ |
-|---|---|
-*TO COME*
+<table width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <b>🌒 ダークテーマ (デフォルト)</b><br/><br/>
+      <img src="docs/assets/pass-n-go-dark.png" alt="Pass-N-Go ダークテーマ" width="350" />
+    </td>
+    <td width="50%" align="center">
+      <b>☀️ ライトテーマ</b><br/><br/>
+      <img src="docs/assets/pass-n-go-light.png" alt="Pass-N-Go ライトテーマ" width="350" />
+    </td>
+  </tr>
+</table>
 
-### キーボードナビゲーションとアクセシビリティ (A11y)
-Pass-N-Goはアクセシビリティを最優先事項として設計されています。`Tab`キーを押すと、3x3のレイアウトに一致するインタラクティブなオーバーレイグリッドにフォーカスが当たり、キーボードのみで完全なコントロールが可能になります。
+### 🚀 インタラクティブデモ＆フローの紹介
+ライブプレビューアプリでPass-N-Goの実際の動作を確認できます:
 
-| ⌨️ キーボードオーバーレイモード | ♿ ARIAライブ領域のアナウンス |
-|---|---|
-*TO COME*
+<p align="center">
+  <b>⚡ 概要ヒーロー ライブプレビュー</b><br/>
+  <img src="docs/assets/pass-n-go-landing.gif" alt="概要ヒーロー ライブプレビュー" width="850" />
+</p>
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <b>📋 フォーム保護の送信フロー</b><br/><br/>
+      <img src="docs/assets/pass-n-go-protected-form.gif" alt="フォーム保護の送信フロー" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <b>🔐 保護されたページへのアクセス</b><br/><br/>
+      <img src="docs/assets/pass-n-go-protected-page.gif" alt="保護されたページへのアクセス" width="100%" />
+    </td>
+  </tr>
+</table>
+
+### ♿ アクセシビリティとキーボードナビゲーション (WCAG 2.1 AA)
+Pass-N-Goはアクセシビリティを最優先に設計されています。`Tab`キーを押すと、スクリーンリーダー利用者やキーボード操作向けの3x3対話型オーバーレイグリッドにフォーカスが当たります。
+
+<table width="100%">
+  <tr>
+    <td width="40%" align="center">
+      <b>⌨️ キーボードグリッド オーバーレイモード</b><br/><br/>
+      <img src="docs/assets/pass-n-go-keyboard-accessibility.gif" alt="キーボードグリッド オーバーレイ" width="340" />
+    </td>
+    <td width="60%" align="center">
+      <b>♿ ARIAライブ領域のアナウンス</b><br/><br/>
+      <img src="docs/assets/pass-n-go-aria-accessibility.gif" alt="ARIAライブ領域のアナウンス" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -202,9 +249,8 @@ export default function MyForm() {
     <form onSubmit={handleSubmit}>
       <input type="text" placeholder="お名前" required />
       
-      {/* CAPTCHA ウィジェットコンテナ */}
+      {/* CAPTCHA ウィジェットコンテナ (apiBaseUrlのデフォルト値は "/api/captcha" です) */}
       <PassNGoCaptcha 
-        apiBaseUrl="http://localhost:4000/api/captcha"
         theme="dark"
         onSuccess={(token) => setCaptchaToken(token)}
         onError={(err) => console.error("Captchaエラー:", err)}
