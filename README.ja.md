@@ -190,6 +190,8 @@ npx prisma db seed
 
 ## 💻 クイックスタートと統合コード
 
+実装フローの完全な詳細については、[実装フロー＆チュートリアル](implementation_flow_tutorial.md) を確認してください。
+
 ### バックエンドの統合 (Express)
 `configureCaptcha` を使用してCAPTCHAルーターを作成し、保護したいPOSTエンドポイントに `protectRoute` ミドルウェアを追加します。
 
