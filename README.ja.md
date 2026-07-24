@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://opensource.org/licenses/ISC"><img src="https://img.shields.io/badge/License-ISC-blue.svg" alt="ライセンス: ISC" /></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg" alt="Node.js バージョン" /></a>
+  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-18-61DAFB.svg?logo=react&logoColor=white" alt="React" /></a>
+  <a href="https://expressjs.com"><img src="https://img.shields.io/badge/Express-4-000000.svg?logo=express&logoColor=white" alt="Express" /></a>
+  <a href="https://www.prisma.io"><img src="https://img.shields.io/badge/Prisma-MongoDB-2D3748.svg?logo=prisma&logoColor=white" alt="Prisma MongoDB" /></a>
+  <a href="#-アクセシビリティとキーボードナビゲーション-wcag-21-aa"><img src="https://img.shields.io/badge/WCAG-2.1%20AA-purple.svg" alt="WCAG 2.1 AA" /></a>
+</p>
+
 # 🛡️ Pass-N-Go — モジュール式フルスタックCAPTCHAミドルウェアスイート
 
 🌍 **言語オプション**: [English (英語)](README.md) | **日本語 (現在の言語)**
@@ -7,18 +16,35 @@
 Pass-N-Goは、**Node.js、Express、Prisma、MongoDB、React**向けに作られた、安全で開発者に優しく、カスタマイズが簡単なCAPTCHAパッケージです。不要な画像ファイルを保存したりプロジェクトを肥大化させたりすることなく、自動ボット、スパムスクリプト、不正な自動攻撃からバックエンドAPIをしっかりと保護します。
 
 ## 🌐 ライブ対話型デモ
-
-ブラウザでPass-N-Goのライブデモを体験できます:
-👉 **[Pass-N-Go ライブデモを試す](https://pass-n-go.vercel.app)** *(またはライブURLをここに挿入)*
-
-ライブデモのハイライト:
-- ⚡ **概要ヒーロープレビュー**: リアルタイム3ステップ動的キャンバスCAPTCHAウィジェット。
-- 📋 **フォーム保護フロー**: お問い合わせ/ログインフォーム送信パイプラインの保護。
-- 🔐 **保護されたエンドポイントルーティング**: Expressルートガード（`protectRoute`）のライブ検証。
+👉 **[Pass-N-Go ライブデモを試す](https://pass-n-go-captcha.up.railway.app/)**
 
 ---
 
 ## 📸 メディアとインターフェースショーケース
+
+### 🚀 インタラクティブデモ＆フローの紹介
+
+<p align="center">
+  <b>⚡ 概要ヒーロー ライブプレビュー</b><br/>
+  <img src="docs/assets/pass-n-go-landing.gif" alt="概要ヒーロー ライブプレビュー" width="850" />
+</p>
+
+アプリケーションでのPass-N-Goの活用例:
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <b>📋 フォーム保護の送信フロー</b><br/><br/>
+      <img src="docs/assets/pass-n-go-protected-form.gif" alt="フォーム保護の送信フロー" width="100%" /><br/><br/>
+      <sub>📋 <b>フォーム保護フロー:</b> お問い合わせ/ログインフォーム送信パイプラインの保護。</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <b>🔐 保護されたページへのアクセス</b><br/><br/>
+      <img src="docs/assets/pass-n-go-protected-page.gif" alt="保護されたページへのアクセス" width="100%" /><br/><br/>
+      <sub>🔐 <b>保護されたエンドポイントルーティング:</b> Expressルートガード（protectRoute）によるライブ検証。</sub>
+    </td>
+  </tr>
+</table>
 
 ### 🎨 ダーク＆ライトテーマモード
 フロントエンドコンポーネントは自動のダークモードとライトモードをサポートしており、アプリケーションのデザインシステムにシームレスに調和します:
@@ -27,32 +53,11 @@ Pass-N-Goは、**Node.js、Express、Prisma、MongoDB、React**向けに作ら�
   <tr>
     <td width="50%" align="center">
       <b>🌒 ダークテーマ (デフォルト)</b><br/><br/>
-      <img src="docs/assets/pass-n-go-dark.png" alt="Pass-N-Go ダークテーマ" width="350" />
+      <img src="docs/assets/pass-n-go-dark.png" alt="Pass-N-Go ダークテーマ" width="285" />
     </td>
     <td width="50%" align="center">
       <b>☀️ ライトテーマ</b><br/><br/>
-      <img src="docs/assets/pass-n-go-light.png" alt="Pass-N-Go ライトテーマ" width="350" />
-    </td>
-  </tr>
-</table>
-
-### 🚀 インタラクティブデモ＆フローの紹介
-ライブプレビューアプリでPass-N-Goの実際の動作を確認できます:
-
-<p align="center">
-  <b>⚡ 概要ヒーロー ライブプレビュー</b><br/>
-  <img src="docs/assets/pass-n-go-landing.gif" alt="概要ヒーロー ライブプレビュー" width="850" />
-</p>
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <b>📋 フォーム保護の送信フロー</b><br/><br/>
-      <img src="docs/assets/pass-n-go-protected-form.gif" alt="フォーム保護の送信フロー" width="100%" />
-    </td>
-    <td width="50%" align="center">
-      <b>🔐 保護されたページへのアクセス</b><br/><br/>
-      <img src="docs/assets/pass-n-go-protected-page.gif" alt="保護されたページへのアクセス" width="100%" />
+      <img src="docs/assets/pass-n-go-light.png" alt="Pass-N-Go ライトテーマ" width="285" />
     </td>
   </tr>
 </table>

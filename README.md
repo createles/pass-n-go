@@ -1,22 +1,50 @@
+<p align="center">
+  <a href="https://opensource.org/licenses/ISC"><img src="https://img.shields.io/badge/License-ISC-blue.svg" alt="License: ISC" /></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg" alt="Node.js Version" /></a>
+  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-18-61DAFB.svg?logo=react&logoColor=white" alt="React" /></a>
+  <a href="https://expressjs.com"><img src="https://img.shields.io/badge/Express-4-000000.svg?logo=express&logoColor=white" alt="Express" /></a>
+  <a href="https://www.prisma.io"><img src="https://img.shields.io/badge/Prisma-MongoDB-2D3748.svg?logo=prisma&logoColor=white" alt="Prisma MongoDB" /></a>
+  <a href="#-accessibility--keyboard-navigation-wcag-21-aa"><img src="https://img.shields.io/badge/WCAG-2.1%20AA-purple.svg" alt="WCAG 2.1 AA" /></a>
+</p>
+
 # 🛡️ Pass-N-Go — Modular, Full-Stack CAPTCHA Middleware Suite
 
 🌍 **Language Options**: **English (Current)** | [日本語 (Japanese)](README.ja.md)
 
 ---
 
-Pass-N-Go is a secure, developer-friendly, and easy-to-customize CAPTCHA package built for **Node.js, Express, Prisma, MongoDB, and React**. It protects your backend APIs from bot traffic, spam scripts, and automated attacks—all without slowing down your app or bloating your project with bul## 🌐 Live Interactive Demo
+Pass-N-Go is a secure, developer-friendly, and easy-to-customize CAPTCHA package built for **Node.js, Express, Prisma, MongoDB, and React**. It protects your backend APIs from bot traffic, spam scripts, and automated attacks in an easy to install package. 
 
-Experience Pass-N-Go live in your browser:
-👉 **[Try the Pass-N-Go Live Demo](https://pass-n-go.vercel.app)** *(or insert your live URL here)*
-
-The live demo showcases:
-- ⚡ **Overview Hero Preview**: Real-time 3-step dynamic canvas CAPTCHA widget.
-- 📋 **Form Protection Flow**: Protecting a contact/login form submission pipeline.
-- 🔐 **Protected Endpoint Routing**: Express route guard (`protectRoute`) live validation.
+## 🌐 Live Interactive Demo
+👉 **[Try the Pass-N-Go Live Demo](https://pass-n-go-captcha.up.railway.app/)**
 
 ---
 
 ## 📸 Media & Interface Showcase
+
+### 🚀 Interactive Demos & Flow Showcase
+
+<p align="center">
+  <b>⚡ Overview Hero Live Preview</b><br/>
+  <img src="docs/assets/pass-n-go-landing.gif" alt="Overview Hero Live Preview" width="850" />
+</p>
+
+See how you can use Pass-n-go in your apps:
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <b>📋 Protected Form Submission</b><br/><br/>
+      <img src="docs/assets/pass-n-go-protected-form.gif" alt="Protected Form Submission" width="100%" /><br/><br/>
+      <sub>📋 <b>Form Protection Flow:</b> Protecting a contact/login form submission pipeline.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <b>🔐 Protected Page Access</b><br/><br/>
+      <img src="docs/assets/pass-n-go-protected-page.gif" alt="Protected Page Access" width="100%" /><br/><br/>
+      <sub>🔐 <b>Protected Endpoint Routing:</b> Express route guard (protectRoute) live validation.</sub>
+    </td>
+  </tr>
+</table>
 
 ### 🎨 Dark & Light Theme Modes
 The frontend component supports automatic dark and light modes, seamlessly blending into your application's design system:
@@ -25,32 +53,11 @@ The frontend component supports automatic dark and light modes, seamlessly blend
   <tr>
     <td width="50%" align="center">
       <b>🌒 Dark Theme (Default)</b><br/><br/>
-      <img src="docs/assets/pass-n-go-dark.png" alt="Pass-N-Go Dark Theme" width="350" />
+      <img src="docs/assets/pass-n-go-dark.png" alt="Pass-N-Go Dark Theme" width="285" />
     </td>
     <td width="50%" align="center">
       <b>☀️ Light Theme</b><br/><br/>
-      <img src="docs/assets/pass-n-go-light.png" alt="Pass-N-Go Light Theme" width="350" />
-    </td>
-  </tr>
-</table>
-
-### 🚀 Interactive Demos & Flow Showcase
-See Pass-N-Go in action across the live preview app:
-
-<p align="center">
-  <b>⚡ Overview Hero Live Preview</b><br/>
-  <img src="docs/assets/pass-n-go-landing.gif" alt="Overview Hero Live Preview" width="850" />
-</p>
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <b>📋 Protected Form Submission</b><br/><br/>
-      <img src="docs/assets/pass-n-go-protected-form.gif" alt="Protected Form Submission" width="100%" />
-    </td>
-    <td width="50%" align="center">
-      <b>🔐 Protected Page Access</b><br/><br/>
-      <img src="docs/assets/pass-n-go-protected-page.gif" alt="Protected Page Access" width="100%" />
+      <img src="docs/assets/pass-n-go-light.png" alt="Pass-N-Go Light Theme" width="285" />
     </td>
   </tr>
 </table>
@@ -91,11 +98,10 @@ To prevent cheating, the backend does all the decision-making. The server decide
 
 ### 2. On-the-Fly Image Grid Generation
 We keep the codebase light and fast without storing large files:
-* Instead of keeping thousands of pre-made grids in a database or folder, the server stores only ~30 simple, transparent icons.
-* When a user requests a challenge, the server uses `node-canvas` to stitch a random 3x3 grid of these icons on the fly.
-* Since the icons are randomly selected and placed, there are millions of possible grid layouts, making it incredibly difficult for bots to guess the right click spots.
+* The server stores only ~30 simple, transparent icons. When a user requests a challenge, the server uses `node-canvas` to stitch a random 3x3 grid of these icons on the fly.
+* The icons are randomly selected and placed onto the created grid, allowing for millions of possible grid layouts to prevent brute force bots and repeated guesswork attempts.
 
-### 3. Smart Abuse & Bot Protections
+### 3. Smart Abuse & Bot Protections 🚨
 * **Speed Limits:** If a click is submitted in less than 1.5 seconds after starting, it is rejected immediately. This blocks lightning-fast bots that click instantly.
 * **Robotic Click Interval Detection:** The server checks the time between clicks. If a user clicks with exact, consistent timing (like exactly 1.00 seconds between each tap), they are flagged as a bot.
 * **Click Limits (Throttling):** Users are allowed a maximum of 5 clicks per session to prevent brute-force guessing.
@@ -184,6 +190,8 @@ Open two terminal tabs in the root directory:
 ---
 
 ## 💻 Quick Start & Integration Code
+
+For a full break-down of the implementation flow, check: [Implementation Flow & Tutorial](implementation_flow_tutorial.md)
 
 ### Backend Integration (Express)
 Create a CAPTCHA router using `configureCaptcha` and protect your custom POST endpoints with `protectRoute`:
